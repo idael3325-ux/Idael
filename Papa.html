@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Un Premio para el Mejor Papá!</title>
+    <style>
+        /* Estilos Generales */
+        body {
+            font-family: 'Comic Sans MS', cursive, sans-serif; /* Fuente amigable */
+            background: linear-gradient(135deg, #fceabb 0%, #f8b500 100%); /* Fondo degradado cálido */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            overflow: hidden; /* Para evitar barras de desplazamiento */
+            color: #333;
+            text-align: center;
+        }
+
+        .container {
+            background-color: rgba(255, 255, 255, 0.9); /* Fondo blanco semitransparente */
+            padding: 30px 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            max-width: 500px;
+            width: 90%;
+            position: relative;
+            z-index: 1; /* Asegura que esté por encima del fondo */
+        }
+
+        h1 {
+            color: #d32f2f; /* Rojo vibrante */
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            animation: bounceIn 1s ease-out; /* Animación de aparición */
+        }
+
+        /* --- Estilos del Peluche --- */
+        .plush-avatar {
+            width: 250px; /* Tamaño del peluche */
+            height: 250px;
+            background-image: url('https://i.imgur.com/L1L1L1.png'); /* REEMPLAZAR con la URL de tu imagen de peluche */
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+            margin: 20px auto;
+            position: relative;
+            transition: transform 0.3s ease-in-out; /* Transición para movimientos */
+        }
+
+        /* Animación de "hablar" o "estar vivo" (sutil) */
+        .plush-avatar.speaking {
+            animation: plushPulse 2s infinite ease-in-out alternate;
+        }
+
+        @keyframes plushPulse {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.03); } /* Ligeramente más grande */
+        }
+
+        /* Animación de celebración */
+        .plush-avatar.celebrating {
+            animation: plushCelebrate 0.8s infinite alternate;
+        }
+
+        @keyframes plushCelebrate {
+            0% { transform: scale(1.05) rotate(0deg); }
+            50% { transform: scale(1.1) rotate(5deg); }
+            100% { transform: scale(1.05) rotate(-5deg); }
+        }
+
+        /* --- Botón del Premio --- */
+        .prize-button {
+            background-color: #4CAF50; /* Verde */
+            color: white;
+            padding: 15px 25px;
+            font-size: 1.5em;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            margin-top: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        .prize-button:hover {
+            background-color: #45a049;
+            transform: translateY(-3px);
+        }
+
+        .prize-button:active {
+            transform: translateY(0);
+        }
+
+        /* --- Mensaje de Celebración --- */
+        .celebration-message {
+            font-size: 2em;
+            color: #d32f2f;
+            font-weight: bold;
+            margin-top: 20px;
+            opacity: 0; /* Inicialmente oculto */
+            transform: translateY(20px);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+
+        .celebration-message.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Animaciones generales */
+        @keyframes bounceIn {
+            0% { transform: scale(0.3); opacity: 0; }
+            50% { transform: scale(1.1); opacity: 1; }
+            70% { transform: scale(0.9); }
+            100% { transform: scale(1); }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>¡Hola!</h1>
+        <div class="plush-avatar speaking" id="plushie"></div>
+        <button class="prize-button" id="prizeButton">Acabas de recibir un premio!!</button>
+        <div class="celebration-message" id="celebrationMessage"></div>
+    </div>
+
+    <script>
+        const plushie = document.getElementById('plushie');
+        const prizeButton = document.getElementById('prizeButton');
+        const celebrationMessage = document.getElementById('celebrationMessage');
+        const pageTitle = document.querySelector('h1');
+
+        // Función para cambiar la imagen del peluche
+        // Puedes tener múltiples URLs de imágenes aquí para diferentes estados
+        // Por ejemplo:
+        const normalPlushieImage = 'https://i.imgur.com/L1L1L1.png'; // Peluche normal (REEMPLAZAR)
+        const celebratingPlushieImage = 'https://i.imgur.com/L1L1L1.png'; // Peluche celebrando (REEMPLAZAR con una imagen diferente si tienes)
+        // Ya que no puedo generar una segunda imagen diferente, usaré la misma para la simulación.
+        // Pero idealmente, aquí pondrías la URL de un peluche saltando, con confeti, etc.
+
+        // Establecer la imagen inicial del peluche
+        plushie.style.backgroundImage = `url('${normalPlushieImage}')`;
+
+        // Pequeño retardo para que la animación de "speaking" no sea inmediata con el bounceIn
+        setTimeout(() => {
+            pageTitle.textContent = "¡Yusnier, tengo un mensaje para ti!";
+        }, 1500);
+
+        prizeButton.addEventListener('click', () => {
+            // Desactivar el botón para evitar clics múltiples
+            prizeButton.disabled = true;
+            prizeButton.style.opacity = 0.5;
+
+            // Quitar la animación de hablar
+            plushie.classList.remove('speaking');
+            
+            // Poner la imagen de celebración (si es diferente)
+            plushie.style.backgroundImage = `url('${celebratingPlushieImage}')`;
+
+            // Añadir la animación de celebración
+            plushie.classList.add('celebrating');
+
+            // Mostrar el mensaje de celebración
+            setTimeout(() => {
+                celebrationMessage.textContent = "¡Yusnier, eres el mejor papá!";
+                celebrationMessage.classList.add('show');
+                pageTitle.textContent = "¡Felicitaciones, Campeón!"; // Cambiar título
+            }, 800); // Pequeño retraso para que la animación del peluche empiece primero
+
+            // Opcional: Después de un tiempo, volver al estado normal
+            setTimeout(() => {
+                plushie.classList.remove('celebrating');
+                plushie.classList.add('speaking');
+                // plushie.style.backgroundImage = `url('${normalPlushieImage}')`; // Volver a la imagen normal
+                // celebrationMessage.classList.remove('show');
+                // prizeButton.disabled = false;
+                // prizeButton.style.opacity = 1;
+                // pageTitle.textContent = "¡Un Premio para el Mejor Papá!";
+            }, 5000); // 5 segundos después, el peluche podría calmarse
+        });
+
+    </script>
+</body>
+</html>
